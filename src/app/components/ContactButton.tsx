@@ -66,7 +66,7 @@ export function ContactButton() {
       data-contact
       ref={rootRef}
       className={cx(
-        "bg-slate-800 relative flex flex-col items-center z-10 shadow-xl overflow-hidden"
+        "bg-[#1e2419] relative flex flex-col items-center z-10 overflow-hidden"
       )}
       initial={false}
       animate={{
@@ -98,18 +98,18 @@ function Button() {
   if (showForm) {
     return (
       <div className="flex items-center justify-between w-full px-4 h-14">
-        <span className="text-[#E8E580] font-medium">Get in Touch</span>
+        <span className="text-[#E8E580] font-medium">Get in touch</span>
       </div>
     );
   }
   
   return (
     <button
-      className="flex items-center justify-center gap-2 px-8 h-14 rounded-full hover:scale-105 active:scale-95 transition-transform whitespace-nowrap"
+      className="flex items-center justify-center gap-2 px-8 h-14 rounded-full active:scale-95 transition-transform whitespace-nowrap"
       onClick={openForm}
     >
-      <span className="text-[#E8E580] font-medium">Get in Touch</span>
-      <Mail className="w-5 h-5 text-[#E8E580]" />
+      <span className="text-[#E8E580] font-medium">{success ? "Message sent" : "Get in touch"}</span>
+      {success ? <IconCheckLime /> : <Mail className="w-5 h-5 text-[#E8E580]" />}
     </button>
   );
 }
@@ -132,7 +132,8 @@ const Form = React.forwardRef<
 
   async function onSubmit(e: React.FormEvent<HTMLFormElement>) {
     e.preventDefault();
-    const formData = new FormData(e.currentTarget);
+    const form = e.currentTarget;
+    const formData = new FormData(form);
 
     try {
       const response = await fetch("https://formspree.io/f/xkojonqa", {
@@ -145,7 +146,7 @@ const Form = React.forwardRef<
 
       if (response.ok) {
         onSuccess();
-        e.currentTarget.reset();
+        form.reset();
       }
     } catch (error) {
       console.error("Form submission error:", error);
@@ -189,7 +190,7 @@ const Form = React.forwardRef<
               <button
                 type="submit"
                 ref={submitRef}
-                className="flex items-center gap-1 text-sm text-slate-400 bg-transparent select-none rounded-lg cursor-pointer px-2 py-1 hover:text-slate-300 transition-colors"
+                className="flex items-center gap-1 text-sm text-[#a3a99a] bg-transparent select-none rounded-lg cursor-pointer px-2 py-1 hover:text-[#f6f7f2] transition-colors"
               >
                 <Kbd>⌘</Kbd>
                 <Kbd className="w-fit">Enter</Kbd>
@@ -199,7 +200,7 @@ const Form = React.forwardRef<
               ref={ref}
               placeholder="Your name"
               name="name"
-              className="w-full text-base outline-0 px-4 py-3 bg-slate-700 text-white placeholder:text-slate-400 rounded-lg focus:ring-2 focus:ring-[#E8E580] transition-all"
+              className="w-full text-base outline-0 px-4 py-3 bg-[#2e3528] text-[#f6f7f2] placeholder:text-[#a3a99a] rounded-lg focus:ring-2 focus:ring-[#E8E580] transition-all"
               required
               onKeyDown={onKeyDown}
               spellCheck={false}
@@ -208,7 +209,7 @@ const Form = React.forwardRef<
               placeholder="Your email"
               name="email"
               type="email"
-              className="w-full text-base outline-0 px-4 py-3 bg-slate-700 text-white placeholder:text-slate-400 rounded-lg focus:ring-2 focus:ring-[#E8E580] transition-all"
+              className="w-full text-base outline-0 px-4 py-3 bg-[#2e3528] text-[#f6f7f2] placeholder:text-[#a3a99a] rounded-lg focus:ring-2 focus:ring-[#E8E580] transition-all"
               required
               onKeyDown={onKeyDown}
               spellCheck={false}
@@ -216,14 +217,14 @@ const Form = React.forwardRef<
             <textarea
               placeholder="What's on your mind?"
               name="message"
-              className="resize-none w-full flex-1 text-base outline-0 px-4 py-3 bg-slate-700 text-white placeholder:text-slate-400 rounded-lg focus:ring-2 focus:ring-[#E8E580] transition-all"
+              className="resize-none w-full flex-1 text-base outline-0 px-4 py-3 bg-[#2e3528] text-[#f6f7f2] placeholder:text-[#a3a99a] rounded-lg focus:ring-2 focus:ring-[#E8E580] transition-all"
               required
               onKeyDown={onKeyDown}
               spellCheck={false}
             />
             <button
               type="submit"
-              className="md:hidden w-full py-3 bg-[#E8E580] text-slate-900 font-medium rounded-lg active:scale-95 transition-transform"
+              className="md:hidden w-full py-3 bg-[#E8E580] text-[#1e2419] font-medium rounded-lg active:scale-95 transition-transform"
             >
               Send
             </button>
@@ -243,6 +244,14 @@ const LOGO_SPRING = {
   stiffness: 350 / SPEED,
   damping: 35,
 } as const;
+
+function IconCheckLime() {
+  return (
+    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+      <path d="M5 13L9 17L19 7" stroke="#E8E580" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" />
+    </svg>
+  );
+}
 
 function IconCheck() {
   return (
@@ -275,7 +284,7 @@ function Kbd({
   return (
     <kbd
       className={cx(
-        "w-6 h-6 bg-slate-700 text-slate-400 rounded flex items-center justify-center font-sans text-xs px-1.5",
+        "w-6 h-6 bg-[#2e3528] text-[#a3a99a] rounded flex items-center justify-center font-sans text-xs px-1.5",
         className
       )}
     >
